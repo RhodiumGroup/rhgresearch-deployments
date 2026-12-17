@@ -50,6 +50,8 @@ daskhub:
       serviceAccountName: jhubuser
       extraAnnotations:
         gke-gcsfuse/volumes: "true"
+      networkPolicy:
+        enabled: false
       extraEnv:
         CIL_SCRATCH_PREFIX: "gs://rhg-data-scratch"
         CIL_SCRATCH_BUCKET: "rhg-data-scratch"
@@ -96,6 +98,8 @@ daskhub:
         limits:
           cpu: "1.25"
           memory: 1Gi
+      networkPolicy:
+        enabled: false
       config:
         Authenticator:
           admin_users:
@@ -161,6 +165,9 @@ daskhub:
       maxAge: 1209600
 
     proxy:
+      chp:
+        networkPolicy:
+          enabled: false
       https:
         enabled: true
         type: secret
